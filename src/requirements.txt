@@ -1,0 +1,15 @@
+streamlit
+python-dotenv
+groq
+agno
+pandas
+python-docx
+PyPDF2
+python-pptx
+openpyxl
+faiss-cpu
+sentence-transformers
+langchain
+langchain-community
+bs4
+duckduckgo-search

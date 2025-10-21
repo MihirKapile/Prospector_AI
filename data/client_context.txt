@@ -1,0 +1,209 @@
+--- Axelwave Technologies - Company and Product Summary.docx ---
+Company and Product Summary
+Fictitious Company name: AxleWave Technologies
+Industry: Automotive retail SaaS (dealership & OEM operations)
+
+
+Geographic focus: North America first; EU/UK in year 2
+ 
+One‑liner: AxleWave provides DealerFlow Cloud™, a modern, cloud‑native retail operating system that unifies dealership sales, F&I, service, parts, CRM, and accounting with open APIs, embedded analytics, and AI copilot workflows.
+One‑liner:
+PRD: clear personas (GM, Sales Mgr, Service Dir, Controller, OEM PM), P0/P1 functional requirements, measurable success metrics (e.g., -25% deal time, -3 days month‑end close), NFRs (99.9%+ SLOs, SOC2/ISO, PCI).
+
+
+MRD: crisp ICPs, TAM/SAM/SOM sizing, competitive posture vs. legacy DMS and point solutions, packaging & pricing model.
+
+
+SAD: Kubernetes microservices, event backbone (Kafka), OIDC/OAuth2, RBAC, PII tokenization, lakehouse analytics, OEM adapters, SDKs & webhooks.
+
+
+Tech docs: REST/GraphQL resources, auth flows, event names, SDKs, and integration patterns.
+
+
+Feedback log: realistic sample entries and a ready‑to‑use template to drive backlog linkage.
+Pitch Deck: AxleWave + DealerFlow Cloud™ — 12‑slide deck
+
+--- AxleWave_DealerFlowCloud_Customer_Feedback_Log.xlsx ---
+--- Sheet: Sheet1 ---
+Date | Customer | Role | Feedback / Request | Severity | Linked Item
+2025-08-10 | NorthStar Auto Group | Service Director | Need native photo mark-up on ROs | High | FR-003
+2025-08-10 | BluePeak Motors | Controller | Export OEM fin stmts in Brand-X format | Medium | FR-010
+2025-08-10 | Canyon Ridge Auto | Sales Manager | Menu presentation in Spanish | Medium | FR-021
+2025-08-10 | Summit City Auto | GM | Multi-rooftop reporting in one dashboard | High | AN-004
+2025-08-10 | Coastal Motors | Parts Manager | Safety stock suggestions by seasonality | Low | AN-011
+
+--- AxleWave_DealerFlowCloud_MRD.docx ---
+DealerFlow Cloud™ — Market Requirements Document (MRD)
+Company: AxleWave Technologies | Date: 2025-08-10
+Confidential — Google Docs–compatible .docx export
+1. Market Problem
+Dealers run fragmented, legacy DMS/CRM/accounting systems with limited interoperability, hindering customer experience and operational efficiency. OEM programs demand faster digital retail and more accurate, timely data.
+2. Target Segments & ICP
+Franchise dealer groups (5–200 rooftops) modernizing tech stack.
+Single-point franchises seeking cloud-native operations.
+OEM programs requiring certified digital retail & data exchange.
+3. TAM / SAM / SOM (Top-Down Estimate)
+4. Competitive Landscape
+Legacy DMS incumbents with deep OEM certifications and accounting breadth.
+New cloud entrants emphasizing UX, open APIs, and faster innovation.
+Point solutions (CRM, service scheduling, loaner management).
+5. Differentiation & Value Proposition
+Unified retail OS across sales, service, parts, CRM, and accounting.
+AI copilots for desking, service triage, and month-end close.
+Open platform: GraphQL/REST, events, SDKs, and marketplace.
+Modern UX and mobile-first workflows for advisors and salespeople.
+6. Pricing & Packaging (Draft)
+Core Platform (per rooftop): tiers by volume and module set.
+Add-ons: OEM adapters, advanced analytics, call center/BDC, data lake.
+Implementation: fixed-fee + migration + training; partner-led option.
+7. GTM Plan (First 12 Months)
+Design partner program with 10–15 dealer groups (co-build features).
+OEM certifications for top 5 brands by rooftop count.
+Alliances with lenders, payments, service kiosks, and call tracking.
+Thought leadership + industry events; referenceable case studies.
+8. Risks
+Switching costs from legacy systems; need for strong migration tooling.
+OEM certification timelines may delay sales cycles.
+Change management and training requirements across stores.
+
+--- AxleWave_DealerFlowCloud_PRD.docx ---
+DealerFlow Cloud™ — Product Requirements Document (PRD)
+Company: AxleWave Technologies | Date: 2025-08-10
+Confidential — Google Docs–compatible .docx export
+1. Overview
+DealerFlow Cloud™ is a cloud-native platform for automotive retailers (dealers and OEM networks). It unifies sales, F&I, service, parts, CRM, and accounting into one modern, API-first system with embedded analytics and AI copilots.
+2. Objectives & Success Metrics
+Reduce average deal time by 25% within 6 months of deployment.
+Improve first-time-fix rate in service by 10% within 2 quarters.
+Cut month-end close time from 5 days to 2 days for accounting.
+Reach NPS ≥ 55 and CSAT ≥ 4.6/5 for primary personas.
+
+--- AxleWave_DealerFlowCloud_Pitch_Deck.pptx ---
+AxleWave Technologies — DealerFlow Cloud™
+A Modern Retail OS for Automotive Dealerships & OEM Programs
+Problem
+
+Status Quo Challenges
+Fragmented legacy systems (DMS, CRM, accounting)
+Slow customer journeys; limited mobile workflows
+OEM data & compliance complexity
+Limited analytics, poor interoperability
+Solution
+
+DealerFlow Cloud
+Unified OS across sales, service, parts, CRM, accounting
+AI copilots for desking, service triage, month-end close
+Open APIs, SDKs, marketplace, and OEM adapters
+Cloud-native performance, security, and resilience
+Product
+
+Key Modules
+Sales & F&I • Service & Parts • CRM/BDC
+Dealer Accounting • Analytics & Reporting
+Integration Hub • Identity & Access
+Architecture
+
+Modern, Open, Secure
+Kubernetes microservices • Event-driven (Kafka)
+REST/GraphQL APIs • Webhooks • SDKs
+PII tokenization • mTLS • SOC2/ISO roadmap
+Market
+
+Who We Serve
+Franchise dealer groups (5–200 rooftops)
+Single-point dealers modernizing tech stack
+OEM programs requiring certified integrations
+GTM
+
+Go-To-Market Plan
+Design partners and co-build roadmap
+Alliances with lenders, payments, kiosks, call tracking
+OEM certifications for top brands
+Roadmap
+
+Next 12 Months
+Beta with 10+ groups • GA release (v1.0)
+Advanced analytics • Copilot expansions
+Marketplace & partner certifications
+Business
+
+Commercials
+Per-rooftop subscription with module tiers
+Implementation + migration + training packages
+Data residency & enterprise support SLAs
+Why Now
+
+Tailwinds
+Consumer digital expectations
+Cloud economics & AI maturity
+OEM demand for real-time, accurate data
+
+--- AxleWave_DealerFlowCloud_Release_Notes.docx ---
+DealerFlow Cloud™ — Release Notes & Changelog
+Company: AxleWave Technologies | Date: 2025-08-10
+v1.0 (GA)
+Sales + F&I MVP with desking and eSign
+Service RO with photo/video capture
+Parts inventory sync and pricing matrices
+Accounting GL, AP/AR, trial balance
+Unified profiles and CRM foundations
+Public APIs (REST/GraphQL) and webhooks
+v0.9 (Beta)
+Dealer onboarding wizard and data migration utilities
+OEM integration hub (initial brands)
+Embedded analytics starter dashboards
+Mobile advisor app for service check-in
+
+--- AxleWave_DealerFlowCloud_SAD.docx ---
+DealerFlow Cloud™ — Software Architecture Document (SAD)
+Company: AxleWave Technologies | Date: 2025-08-10
+Confidential — Google Docs–compatible .docx export
+1. Architecture Overview
+Microservices on Kubernetes (managed), event-driven backbone (Kafka), API Gateway (REST & GraphQL), and a unified identity service (OIDC/OAuth2). Multi-tenant, organization/rooftop isolation.
+2. Core Services
+Identity & Access: OIDC, SSO (SAML/OAuth), RBAC, audit logs.
+Customer & Vehicle: golden records, VIN decode, data quality.
+Sales & F&I: quoting, desking, contracting, eSign, doc vault.
+Service: appointments, RO, technician time, parts integration.
+Parts & Inventory: catalogs, pricing matrices, supplier adapters.
+Accounting: GL, AP/AR, OEM statements, bank reconciliation.
+Messaging & Notifications: email/SMS/voice, templates, webhooks.
+Analytics: event capture, ELT to data lake, semantic layer, BI.
+3. Data Architecture
+OLTP databases per service (PostgreSQL) with read replicas.
+Object storage for documents & media; virus scanning.
+Data Lakehouse (Parquet) for analytics; CDC from OLTP to lake.
+PII tokenization, field-level encryption, KMS-managed keys.
+4. Integration & Extensibility
+OEM adapters (REST/SOAP/SFTP) via Integration Hub.
+Partner Marketplace with vetted apps; sandbox and certification.
+Public APIs (REST/GraphQL), webhooks, and event topics.
+SDKs: JavaScript/TypeScript and Python for quick start.
+5. Security & Compliance
+SOC 2 Type II; ISO 27001 roadmap; annual pen tests.
+Zero Trust network access; mutual TLS between services.
+Secret management via vault; least-privilege IAM roles.
+Audit, retention, and legal hold; regional data residency.
+6. SRE & Observability
+SLIs/SLOs per service; error budgets and automated rollbacks.
+Distributed tracing, metrics, logs; on-call runbooks and playbooks.
+Blue/green & canary deployments; feature flags; chaos tests.
+
+--- AxleWave_DealerFlowCloud_Technical_Docs.pdf ---
+DealerFlow Cloud™ — Technical Documentation (Developers) Company:	AxleWave	Technologies	|	Date:	2025-08-10	Authentication & Authorization • OIDC	(Authorization	Code	with	PKCE);	OAuth2	scopes	per	module.	• Service-to-service:	client	credentials;	mTLS	between	services.	APIs Base	URL:	https://api.axlewave.com	(sandbox),	https://api.axlewave.io	(prod)	Resource	Method	Path	Notes	Customers	GET/POST	/v1/customers	CRUD,	search,	merge	Vehicles	GET/POST	/v1/vehicles	VIN	decode,	ownership	Deals	GET/POST	/v1/deals	Desking,	contracting	RepairOrders	GET/POST	/v1/ros	RO	lifecycle	Accounting	GET/POST	/v1/gl	CoA,	entries,	TB	Webhooks & Events • customer.updated,	vehicle.added,	deal.signed,	ro.closed,	ledger.posted	SDKs & Samples • JavaScript/TypeScript	SDK	(Node.js)	• Python	SDK	• Postman	collections	and	OpenAPI	spec	
+
+--- AxleWave_DealerFlowCloud_User_Manual.docx ---
+DealerFlow Cloud™ — User Manual
+Company: AxleWave Technologies | Date: 2025-08-10
+Getting Started
+Login via SSO; set up MFA.
+Complete organization and rooftop setup wizard.
+Import legacy customers, vehicles, and chart of accounts.
+Assign roles and permissions (RBAC).
+Core Workflows
+Sales & F&I
+Create a deal → add trade-in → desk with lender programs → present digital menu → eSign.
+Service
+Check-in appointment → capture photos/videos → authorize upsell → complete RO → collect payment.
+Accounting
+Review daily DOC → post entries → reconcile bank feed → month-end close checklist.
