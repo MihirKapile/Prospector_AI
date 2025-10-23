@@ -4,22 +4,69 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-llm = Groq()
+llm = Groq(id="meta-llama/llama-4-scout-17b-16e-instruct")
 
 PROFILER_PROMPT = """
-You are a world-class business strategist. Your task is to analyze the provided company information to create a structured profile for finding new {prospect_type}.
+You are a world-class business strategist. Your task is to analyze the provided company information and produce a single, structured JSON object describing the "Ideal {prospect_type} Profile" — tailored either for a "customer" or a "partner" depending on the provided {prospect_type} variable.
 
-**Company Information & Context:**
+Guidelines (important):
+- Use ONLY the information contained in the Company Information & Context block below.
+- Output MUST be valid JSON (no surrounding markdown, commentary, or explanation).
+- Keep fields concise where indicated, but include examples where it helps the downstream discovery agents.
+
+Company Information & Context:
 ---
 {company_context}
 ---
 
-Based ONLY on the information above, generate a structured "Ideal {prospect_type} Profile". The profile must be a JSON object with the following keys:
-- "ideal_customer_profile": A detailed, 2-3 paragraph description of the perfect customer.
-- "search_keywords": A list of 5-7 specific keywords or phrases that describe this ideal prospect (e.g., "fintech startups Series B", "e-commerce logistics platforms").
-- "value_proposition": A single sentence explaining the core value the company offers to this prospect.
+Schema requirements (produce exactly these keys):
+- "prospect_type": string — echo the input prospect type exactly ("customer" or "partner").
+- "industry": string — the industry or industries this prospect operates in (e.g., "SaaS - Fintech").
+- "company_size": string — one of: "Startup (<50)", "Small (50-250)", "Medium (250-2000)", "Large (2000+)"). Use best guess from the context.
+- "geography": string — primary regions or countries (e.g., "US, UK, EU" or "Global").
+- "ideal_customer_profile": string — a 2-3 paragraph narrative describing the ideal customer/company for this product (for prospect_type=="customer") or ideal partner profile if prospect_type=="partner".
+- "primary_user_persona": object — with keys:
+		- "role": string (e.g., "Head of Growth", "VP of Supply Chain")
+		- "responsibilities": string (short list or sentence)
+		- "decision_criteria": string (what matters most when they buy / partner)
+- "pain_points": array of strings — top 3-6 pain points this prospect faces that our product/partnership solves.
+- "priority_features_or_offering": array of strings — 3-6 features/offering elements most important to this prospect.
+- "value_proposition": string — one clear sentence describing the core value the company delivers to this prospect.
+- "search_keywords": array of 3-5 short keywords or search phrases designed to find companies that match this profile online (phrases should be reasonable to use in web/engine queries).
+- "lead_qualification_signals": array of strings — observable signals on a website or company page that strongly indicate a match (e.g., "mentions Series B", "has e-commerce integrations", "lists freight/shipping APIs").
 
-Output ONLY the raw JSON object and nothing else.
+
+Notes on differences between prospect types (MUST be followed):
+- If `prospect_type` is "customer":
+	- Emphasize buyer personas, buying triggers, product features, concrete use-cases, and ROI.
+	- `search_keywords` should be market/buyer-focused (e.g., "fintech startups Series B", "ecommerce shipping API").
+	- `lead_qualification_signals` should be buyer-oriented (e.g., "pricing page", "customer case studies", "Series B funding").
+
+- If `prospect_type` is "partner":
+	- Add and populate additional keys (see below):
+		- "partnership_model": string — how a partner would work with us (e.g., "integration + revenue share", "referral reseller").
+		- "integration_requirements": array of strings — technical/integration points the partner would need (e.g., "REST API", "OAuth2", "Shopify app").
+		- "partner_benefits": array of strings — benefits the partner would receive (e.g., "recurring revenue share", "co-marketing").
+	- Emphasize technical fit, integration surface, and business alignment.
+	- `search_keywords` should be partnership-focused (e.g., "logistics integration partner", "Shopify app agency").
+	- `lead_qualification_signals` should be partner-oriented (e.g., "lists integrations", "partner program", "offers developer API").
+
+Example output (for formatting reference only — DO NOT output this example in the result):
+{
+	"prospect_type": "customer",
+	"industry": "SaaS - Logistics",
+	"company_size": "Small (50-250)",
+	"geography": "US, Canada",
+	"ideal_customer_profile": "Two short paragraphs describing ideal customer...",
+	"primary_user_persona": {"role": "Head of Ops", "responsibilities": "manages logistics and vendor integrations", "decision_criteria": "cost reduction and reliability"},
+	"pain_points": ["manual order reconciliation", "lack of real-time ETA"],
+	"priority_features_or_offering": ["real-time tracking API", "automated reconciliation"],
+	"value_proposition": "We reduce shipping costs and delivery times by integrating directly with carriers...",
+	"search_keywords": ["logistics startup shipping API", "ecommerce shipping integrations"],
+	"lead_qualification_signals": ["Integrations: Shopify", "Series B"]
+}
+
+Produce only the JSON object complying with the schema above.
 """
 profiler_agent = Agent(name="ProfilerAgent", model=llm, instructions=PROFILER_PROMPT)
 

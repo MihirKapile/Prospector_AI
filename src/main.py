@@ -4,15 +4,82 @@ from bs4 import BeautifulSoup
 from ddgs import DDGS
 from .agents import profiler_agent, analysis_agent
 from .vector_store import load_vector_store, get_embeddings_model
+from agno.models.message import Message
 import os
 
 def parse_agent_json(run_output):
-    """Extract and parse JSON text from Agent RunOutput safely."""
-    text = str(run_output.content).strip()
-    if text.startswith("```"):
-        text = text.split("```json")[-1] if "```json" in text else text.split("```")[-1]
-        text = text.strip("` \n")
-    return json.loads(text)
+    """Extract and parse JSON text from an Agent RunOutput safely.
+
+    This function tries several fallback strategies:
+    - examine common response attributes (content, output_text, text)
+    - strip code fences (``` or ```json)
+    - extract the first JSON object/array using a regex
+    - if parsing fails, raise a ValueError with a short preview of the raw response
+    """
+    import re
+
+    def _candidates(obj):
+        # yield possible string representations from the run_output
+        if obj is None:
+            return
+        if isinstance(obj, str):
+            yield obj
+            return
+        # common attribute names used by agent run outputs
+        for attr in ("content", "output_text", "text", "result", "response"):
+            val = getattr(obj, attr, None)
+            if val:
+                yield str(val)
+        # fallback to str(obj)
+        yield str(obj)
+
+    def _strip_fences(s: str) -> str:
+        s = s.strip()
+        if s.startswith("```"):
+            # get between the first and last code fence
+            # handle ```json and ```
+            if "```json" in s:
+                parts = s.split("```json", 1)[1]
+            else:
+                parts = s.split("```", 1)[1]
+            # remove trailing fences if present
+            if "```" in parts:
+                parts = parts.rsplit("```", 1)[0]
+            return parts.strip("` \n")
+        return s
+
+    def _try_parse(s: str):
+        s = _strip_fences(s)
+        if not s:
+            return None
+        # direct attempt
+        try:
+            return json.loads(s)
+        except Exception:
+            pass
+        # attempt to extract first JSON object/array
+        m = re.search(r"(\{.*\}|\[.*\])", s, re.S)
+        if m:
+            candidate = m.group(1)
+            try:
+                return json.loads(candidate)
+            except Exception:
+                # fall through
+                pass
+        return None
+
+    for cand in _candidates(run_output):
+        parsed = _try_parse(cand)
+        if parsed is not None:
+            return parsed
+
+    # If we get here, parsing failed — provide helpful debug context
+    preview = None
+    for cand in _candidates(run_output):
+        if cand and cand.strip():
+            preview = cand.strip()[:1000]
+            break
+    raise ValueError(f"Could not parse JSON from agent response. Response preview: {preview!r}")
 
 def responsible_scrape(url: str) -> str:
     """A simple scraper to get text content from a URL."""
@@ -29,18 +96,25 @@ def responsible_scrape(url: str) -> str:
 def run_discovery_pipeline(prospect_type: str, db_retriever):
     """Orchestrates the entire agentic workflow."""
     
-    print("Step 1: Querying vector store for company context...")
-    context_docs = db_retriever.invoke(
-        f"Provide a detailed overview of our company, our main products, and our ideal customer."
-    )
+    print(f"Step 1: Accessing knowledge base for ideal '{prospect_type}' profile...")
+    if prospect_type.lower() == "customer":
+        rag_query = "Detailed overview of our company, our main products, and our ideal customer profile"
+    else:
+        rag_query = "Detailed overview of our company and our ideal technology or channel partner profile"
+    
+    context_docs = db_retriever.invoke(rag_query)
     company_context = "\n".join([doc.page_content for doc in context_docs])
 
-    print("Step 2: ProfilerAgent is creating the ideal profile...")
+    print("Step 2: Profiler Agent is creating the ideal profile...")
     profiler_input = {
         "company_context": company_context,
         "prospect_type": prospect_type
         }
-    profile_response = profiler_agent.run(profiler_input)
+    # Agent.run expects Messages (or strings). When passing dicts directly
+    # agno attempts to coerce to a Message and requires a 'role' field.
+    # Wrap the payload in a Message with role='user' to avoid validation errors.
+    profiler_message = Message(role="user", content=json.dumps(profiler_input))
+    profile_response = profiler_agent.run(profiler_message)
     profile_json = parse_agent_json(profile_response)
     #profile_json = json.loads(profile_response.output_text.strip())
     print(f"Profile generated: {profile_json['value_proposition']}")
@@ -79,7 +153,8 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
                     "profile_json": json.dumps(profile_json, indent=2),
                     "website_content": content
                 }
-                analysis_response = analysis_agent.run(analysis_input)
+                analysis_message = Message(role="user", content=json.dumps(analysis_input))
+                analysis_response = analysis_agent.run(analysis_message)
                 analysis_json = parse_agent_json(analysis_response)
                 #analysis_json = json.loads(analysis_response)
                 analysis_json["website_url"] = url
