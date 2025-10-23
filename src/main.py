@@ -160,14 +160,58 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
                 analysis_json["website_url"] = url
                 
                 if analysis_json.get("is_match"):
-                    final_results.append({
-                        "Company Name": analysis_json.get("company_name"),
-                        "Website URL": analysis_json.get("website_url"),
-                        "Locations": analysis_json.get("locations"),
-                        "Estimated Size": analysis_json.get("estimated_size"),
-                        "Rationale": analysis_json.get("rationale"),
-                    })
-                    print(f"    ✅ Match found: {analysis_json.get('company_name')}")
+                    # normalize URL and company name for deduplication
+                    def _normalize_url(u: str) -> str:
+                        if not u:
+                            return ""
+                        u = u.lower().strip()
+                        # remove common tracking params and fragments
+                        if '?' in u:
+                            u = u.split('?', 1)[0]
+                        u = u.rstrip('/')
+                        if u.startswith('http://'):
+                            u = u[len('http://'):]
+                        if u.startswith('https://'):
+                            u = u[len('https://'):]
+                        if u.startswith('www.'):
+                            u = u[len('www.'):]
+                        return u
+
+                    def _normalize_name(n: str) -> str:
+                        if not n:
+                            return ""
+                        import re
+                        n = n.lower()
+                        # remove punctuation and common suffixes
+                        n = re.sub(r"[^a-z0-9 ]", "", n)
+                        n = n.replace('incorporated', '').replace('inc', '').replace('llc', '').replace('ltd', '')
+                        return ' '.join(n.split())
+
+                    company_name = analysis_json.get("company_name") or ""
+                    website_url = analysis_json.get("website_url") or url
+                    url_key = _normalize_url(website_url)
+                    name_key = _normalize_name(company_name)
+
+                    # check if this company already in results
+                    duplicate = False
+                    for existing in final_results:
+                        ex_url = _normalize_url(existing.get('Website URL') or "")
+                        ex_name = _normalize_name(existing.get('Company Name') or "")
+                        if (url_key and ex_url == url_key) or (name_key and ex_name == name_key):
+                            duplicate = True
+                            break
+
+                    if not duplicate:
+                        final_results.append({
+                            "Company Name": analysis_json.get("company_name"),
+                            "Website URL": analysis_json.get("website_url"),
+                            "Locations": analysis_json.get("locations"),
+                            "Estimated Size": analysis_json.get("estimated_size"),
+                            "Rationale": analysis_json.get("rationale"),
+                        })
+                        print(f"    ✅ Match found: {analysis_json.get('company_name')}")
+                    else:
+                        print(f"    ⚠️ Duplicate company skipped: {company_name} / {website_url}")
             except (json.JSONDecodeError, KeyError) as e:
                 print(f"    ❌ Failed to parse or analyze {url}: {e}")
                 
