@@ -104,6 +104,7 @@ You’ll see progress logs as files are processed and indexed into `/data/faiss_
 ### 7. Run the Streamlit Application
 
 ```bash
+cd ..
 streamlit run app.py
 ```
 
