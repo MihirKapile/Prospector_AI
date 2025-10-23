@@ -55,7 +55,6 @@ Follow these steps to run the application locally.
 ```bash
 git clone https://github.com/MihirKapile/ease-proto-groq.git
 cd ease-proto-groq
-cd src
 ```
 
 ### 2. Create and Activate a Virtual Environment
@@ -104,7 +103,6 @@ You’ll see progress logs as files are processed and indexed into `/data/faiss_
 ### 7. Run the Streamlit Application
 
 ```bash
-cd ..
 streamlit run app.py
 ```
 
