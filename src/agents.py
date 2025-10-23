@@ -1,10 +1,19 @@
+"""
+ease-proto-groq: Agent and prompt definitions
+
+Defines:
+- Profiler Agent: Generates a structured JSON profile for ideal customer or partner, enforcing schema and prospect-type differences.
+- Analysis Agent: Qualifies companies by analyzing their website content against the ideal profile, returning a match decision and rationale.
+Uses agno Agent and Groq LLM wrapper.
+"""
+
 from agno.agent import Agent
 from agno.models.groq import Groq
 import os
 from dotenv import load_dotenv
 load_dotenv()
 
-llm = Groq(id="meta-llama/llama-4-scout-17b-16e-instruct")
+llm = Groq(id="meta-llama/llama-4-scout-17b-16e-instruct")  # LLM used for both agents
 
 PROFILER_PROMPT = """
 You are a world-class business strategist. Your task is to analyze the provided company information and produce a single, structured JSON object describing the "Ideal {prospect_type} Profile" — tailored either for a "customer" or a "partner" depending on the provided {prospect_type} variable.
@@ -68,7 +77,7 @@ Example output (for formatting reference only — DO NOT output this example in 
 
 Produce only the JSON object complying with the schema above.
 """
-profiler_agent = Agent(name="ProfilerAgent", model=llm, instructions=PROFILER_PROMPT)
+profiler_agent = Agent(name="ProfilerAgent", model=llm, instructions=PROFILER_PROMPT)  # Generates ideal profile
 
 ANALYSIS_PROMPT = """
 You are a meticulous business analyst. Your goal is to determine if a company is a good potential {prospect_type} based on the Ideal Profile and the company's website content.
@@ -96,4 +105,4 @@ Output ONLY the raw JSON object and nothing else.
 """
 
 
-analysis_agent = Agent(name="AnalysisAgent", model=llm, instructions=ANALYSIS_PROMPT)
+analysis_agent = Agent(name="AnalysisAgent", model=llm, instructions=ANALYSIS_PROMPT)  # Qualifies companies

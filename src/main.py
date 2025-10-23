@@ -1,3 +1,15 @@
+"""
+ease-proto-groq: Multi-agent pipeline orchestration
+
+This module coordinates the prospect discovery workflow:
+1. Retrieves company context from FAISS index.
+2. Generates ideal prospect profile using Profiler Agent.
+3. Searches web for companies using profile keywords.
+4. Scrapes and analyzes each candidate website with Analysis Agent.
+5. Deduplicates results by normalized URL and company name.
+6. Returns up to 10 qualified prospects.
+"""
+
 import json
 import requests
 from bs4 import BeautifulSoup
@@ -8,13 +20,14 @@ from agno.models.message import Message
 import os
 
 def parse_agent_json(run_output):
-    """Extract and parse JSON text from an Agent RunOutput safely.
+    """
+    Extract and parse JSON text from an Agent RunOutput safely.
 
-    This function tries several fallback strategies:
-    - examine common response attributes (content, output_text, text)
-    - strip code fences (``` or ```json)
-    - extract the first JSON object/array using a regex
-    - if parsing fails, raise a ValueError with a short preview of the raw response
+    Tries several fallback strategies:
+    - Examines common response attributes (content, output_text, text)
+    - Strips code fences (``` or ```json)
+    - Extracts the first JSON object/array using a regex
+    - If parsing fails, raises a ValueError with a short preview of the raw response
     """
     import re
 
@@ -82,7 +95,10 @@ def parse_agent_json(run_output):
     raise ValueError(f"Could not parse JSON from agent response. Response preview: {preview!r}")
 
 def responsible_scrape(url: str) -> str:
-    """A simple scraper to get text content from a URL."""
+    """
+    Scrapes and truncates website text for analysis.
+    Returns up to 4000 characters of visible text.
+    """
     try:
         headers = {'User-Agent': 'Mozilla/5.0'}
         response = requests.get(url, timeout=10, headers=headers)
@@ -94,8 +110,19 @@ def responsible_scrape(url: str) -> str:
         return ""
 
 def run_discovery_pipeline(prospect_type: str, db_retriever):
-    """Orchestrates the entire agentic workflow."""
+    """
+    Orchestrates the multi-agent prospect discovery workflow.
+
+    Steps:
+    1. Retrieve company context from FAISS index.
+    2. Generate ideal prospect profile using Profiler Agent.
+    3. Search web for companies using profile keywords.
+    4. Scrape and analyze each candidate website with Analysis Agent.
+    5. Deduplicate results by normalized URL and company name.
+    6. Return up to 10 qualified prospects.
+    """
     
+    # Step 1: Retrieve company context from FAISS index
     print(f"Step 1: Accessing knowledge base for ideal '{prospect_type}' profile...")
     if prospect_type.lower() == "customer":
         rag_query = "Detailed overview of our company, our main products, and our ideal customer profile"
@@ -105,6 +132,7 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
     context_docs = db_retriever.invoke(rag_query)
     company_context = "\n".join([doc.page_content for doc in context_docs])
 
+    # Step 2: Generate ideal prospect profile using Profiler Agent
     print("Step 2: Profiler Agent is creating the ideal profile...")
     profiler_input = {
         "company_context": company_context,
@@ -120,6 +148,7 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
     print(f"Profile generated: {profile_json['value_proposition']}")
 
     search_queries = profile_json.get("search_keywords", [])
+    # Step 3: Search web for companies using profile keywords
     print(f"\nStep 3: Discovering companies using queries: {search_queries}")
     
     discovered_urls = set()
@@ -135,9 +164,12 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
         if not any(keyword in url for keyword in bad_keywords):
             filtered_urls.append(url)
     
+    # Filter out irrelevant URLs
     print(f"Found {len(discovered_urls)} URLs, {len(filtered_urls)} remain after filtering.")
 
+    # Step 4: Scrape and analyze each candidate website with Analysis Agent
     print("\nStep 4: AnalysisAgent is qualifying prospects...")
+    # Collect and deduplicate results
     final_results = []
     for i, url in enumerate(list(filtered_urls)):
         if len(final_results) >= 10:
@@ -215,4 +247,5 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
             except (json.JSONDecodeError, KeyError) as e:
                 print(f"    ❌ Failed to parse or analyze {url}: {e}")
                 
+    # Return up to 10 qualified, deduplicated prospects
     return final_results

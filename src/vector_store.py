@@ -1,3 +1,12 @@
+"""
+ease-proto-groq: Vector store utilities
+
+Handles:
+- Loading HuggingFace embeddings model
+- Creating/loading FAISS vector index from company context
+- Used by pipeline to retrieve relevant context for agents
+"""
+
 import os
 import faiss
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -9,12 +18,17 @@ CONTEXT_FILE_PATH = os.path.join(BASE_DIR, "data", "client_context.txt")
 FAISS_INDEX_PATH = os.path.join(BASE_DIR, "data", "faiss_index")
 
 def get_embeddings_model(model_name="all-MiniLM-L6-v2"):
-    """Initializes the Hugging Face embeddings model."""
+    """
+    Initializes the Hugging Face embeddings model for text vectorization.
+    """
     print("Loading Hugging Face embeddings model...")
     return HuggingFaceEmbeddings(model_name=model_name)
 
 def create_vector_store(embeddings_model):
-    """Creates and saves a FAISS vector store from the client context file."""
+    """
+    Creates and saves a FAISS vector store from the client context file.
+    Splits context into chunks, embeds, and builds index.
+    """
     if not os.path.exists(CONTEXT_FILE_PATH):
         print("Error: client_context.txt not found. Please run the document processor first.")
         return None
@@ -32,7 +46,9 @@ def create_vector_store(embeddings_model):
     return vector_store
 
 def load_vector_store(embeddings_model):
-    """Loads the FAISS vector store if it exists, otherwise creates it."""
+    """
+    Loads the FAISS vector store if it exists, otherwise creates it from context.
+    """
     if os.path.exists(FAISS_INDEX_PATH):
         print("Loading existing FAISS index...")
         return FAISS.load_local(FAISS_INDEX_PATH, embeddings_model, allow_dangerous_deserialization=True)
@@ -40,9 +56,9 @@ def load_vector_store(embeddings_model):
         return create_vector_store(embeddings_model)
 
 if __name__ == '__main__':
+    # Example: test query against the vector store
     embeddings = get_embeddings_model()
     db = load_vector_store(embeddings)
-    
     results = db.similarity_search("What is the company's main product?")
     print("\n--- Test Query Results ---")
     for doc in results:

@@ -1,3 +1,16 @@
+"""
+ease-proto-groq: Streamlit UI for AI Prospect Discovery Engine
+
+This app orchestrates a multi-agent workflow to find and qualify potential customers or partners for your company.
+
+Workflow:
+1. Loads a FAISS vector index of your company context.
+2. Lets you select a goal (Customer or Partner).
+3. Runs the agent pipeline to generate an ideal profile, search the web, and qualify prospects.
+4. Displays deduplicated results in a table.
+5. Sidebar explains the process.
+"""
+
 import streamlit as st
 import pandas as pd
 from dotenv import load_dotenv
