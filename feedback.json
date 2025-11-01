@@ -1,0 +1,16 @@
+[
+  {
+    "company_name": "Tekion Corp",
+    "website_url": "https://en.wikipedia.org/wiki/Tekion_Corp",
+    "llm_score": 0.8,
+    "llm_accepted": true,
+    "llm_reasoning": "Tekion Corp appears to align well with the company's goals and context, particularly in the automotive retail SaaS space. Their focus on a modern, cloud-native retail operating system with open APIs and AI copilot workflows resonates with the requirements outlined in the context, such as unified retail OS and AI copilots. However, a deeper evaluation of their specific offerings and market positioning would be necessary to fully confirm the alignment."
+  },
+  {
+    "company_name": "Chetu",
+    "website_url": "https://www.chetu.com/retail/dealerships.php",
+    "llm_score": 0.8,
+    "llm_accepted": true,
+    "llm_reasoning": "Chetu appears to be a good match for the company's goals and context, as they operate in the automotive retail SaaS space, which aligns with AxleWave's focus on dealership and OEM operations. Their expertise in providing customized software solutions could complement AxleWave's unified retail OS and AI copilot offerings, potentially enhancing the overall value proposition. However, the exact fit depends on Chetu's specific capabilities and compatibility with AxleWave's technology stack."
+  }
+]

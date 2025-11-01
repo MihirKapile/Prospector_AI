@@ -18,6 +18,8 @@ import os
 
 from src.main import run_discovery_pipeline
 from src.vector_store import load_vector_store, get_embeddings_model, FAISS_INDEX_PATH
+from src.evaluation import judge_output
+from src.feedback import FEEDBACK_LOG_PATH, record_feedback_llm
 
 load_dotenv()
 
@@ -66,21 +68,46 @@ if st.button(f"🚀 Discover Potential {prospect_type}", use_container_width=Tru
         try:
             results = run_discovery_pipeline(prospect_type.lower(), db_retriever)
 
-            if results:
-                st.success(f"Discovery complete! Found {len(results)} potential {prospect_type}.")
-                df = pd.DataFrame(results)
-                st.dataframe(df, use_container_width=True, height=35 * (len(df) + 1))
-            else:
-                st.warning("No suitable prospects were found based on the provided documents. Try refining your documents or checking the agent logs.")
+            # if results:
+            #     st.success(f"Discovery complete! Found {len(results)} potential {prospect_type}.")
+            #     df = pd.DataFrame(results)
+            #     st.dataframe(df, use_container_width=True, height=35 * (len(df) + 1))
+            # else:
+            #     st.warning("No suitable prospects were found based on the provided documents. Try refining your documents or checking the agent logs.")
+
+            if not results:
+                st.warning("No prospects found. Try refining your documents or checking logs.")
+                st.stop()
+            
+            st.success(f"Discovery complete! Found {len(results)} potential {prospect_type}.")
+            df = pd.DataFrame(results)
+            st.dataframe(df, use_container_width=True, height=35 * (len(df) + 1))
+            st.subheader("🤖 LLM Judge Evaluation")
+            with st.spinner("LLM Judge reviewing results..."):
+                judge_feedback = judge_output(results, prospect_type, db_retriever)
+                st.json(judge_feedback)
+                record_feedback_llm(judge_feedback)
+
+            st.success(f"LLM feedback saved to {FEEDBACK_LOG_PATH}")
+            # st.subheader("🧑 Human Feedback")
+            # st.write("Rate each company’s relevance and add optional comments to help the AI evolve.")
+
+            # for i, row in df.iterrows():
+            #     with st.expander(f"{row['Company Name']} - Provide Feedback"):
+            #         # Using forms to prevent page reloads
+            #         with st.form(key=f"feedback_form_{i}"):
+            #             col1, col2 = st.columns([1, 2])
+            #             with col1:
+            #                 vote = st.radio(
+            #                     f"Your rating for {row['Company Name']}:",
+            #                     ["👍 Upvote", "👎 Downvote"]
+            #                 )
+            #             with col2:
+            #                 reason = st.text_area("Reason (optional):")
+
+            #             if st.form_submit_button("Submit Feedback"):
+            #                 record_feedback(row, vote, reason, prospect_type)
+            #                 st.success("Feedback recorded!")
 
         except Exception as e:
             st.error(f"An error occurred during the discovery pipeline: {e}")
-
-st.sidebar.header("How It Works")
-st.sidebar.info(
-    "This application follows a multi-step, agent-driven process:\n"
-    "1. **Offline Indexing**: First, run `build_index.py` to process your documents in `/data/docs` into a searchable vector database (FAISS).\n"
-    "2. **Real-time Analysis**: When you click discover, the app uses this database to create a profile of your ideal prospect.\n"
-    "3. **Web Search**: It then scours the web for companies matching this profile.\n"
-    "4. **AI Qualification**: Finally, an AI analyst agent vets each potential prospect, providing a rationale for its selection."
-)
