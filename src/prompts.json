@@ -1,0 +1,4 @@
+{
+  "PROFILER_PROMPT": "Create a detailed ideal customer profile for AxleWave, focusing on automotive retail SaaS solutions, including specific industries, company types, and technologies that align with AxleWave's goals of unifying dealership operations. Consider franchise dealer groups, DMS, CRM, and digital retailing platforms.",
+  "ANALYSIS_PROMPT": "Evaluate the prospect's company description, website content, and industry focus to determine if they align with AxleWave's ideal customer profile. Assess whether their solutions cater to automotive retail, specifically franchise dealer groups, and if their technology includes DMS, CRM, or digital retailing platforms. Provide a clear ACCEPTED or REJECTED decision based on the alignment with AxleWave's ideal customer profile."
+}

@@ -1,0 +1,132 @@
+{
+  "items": [
+    {
+      "company_name": "Cox Automotive",
+      "website_url": "https://us.dealertrack.com/content/dealertrack/en/dealer-management-solutions.html",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.9,
+      "llm_agrees": true,
+      "llm_reasoning": "Cox Automotive's Dealertrack DMS aligns with AxleWave's ideal customer profile of franchise dealer groups modernizing their tech stack, making the agent's ACCEPTED decision correct."
+    },
+    {
+      "company_name": "SAAS Automotive",
+      "website_url": "https://www.shopsaas.com/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.95,
+      "llm_agrees": true,
+      "llm_reasoning": "SAAS Automotive's focus on performance car and 4WD accessories does not align with AxleWave's ideal customer profile, making the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "XStak Inc.",
+      "website_url": "https://www.xstak.com/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.92,
+      "llm_agrees": true,
+      "llm_reasoning": "XStak Inc.'s primary focus is on providing an Omnichannel Retail Operating System for various industries, not specifically Automotive retail, making the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "Ginesys",
+      "website_url": "https://www.ginesys.in/technology",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.85,
+      "llm_agrees": true,
+      "llm_reasoning": "Ginesys' retail-focused SaaS solutions do not directly mention automotive retail or OEM operations, making the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "iVendNext",
+      "website_url": "https://www.ivendnext.com/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.8,
+      "llm_agrees": true,
+      "llm_reasoning": "iVendNext's retail-focused SaaS solutions do not specifically target the automotive retail industry, making the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "None",
+      "website_url": "https://www.pymnts.com/technology/2022/automotive-retail-needs-to-think-more-like-uber-and-open-table-to-sell-cars-online/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.99,
+      "llm_agrees": true,
+      "llm_reasoning": "The lack of a specific company description or website content related to automotive retail SaaS makes the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "AVA",
+      "website_url": "https://www.autocorp.ai/contact",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.88,
+      "llm_agrees": true,
+      "llm_reasoning": "AVA's SaaS solutions specifically for automotive dealerships align with AxleWave's ideal customer profile, making the agent's ACCEPTED decision correct."
+    },
+    {
+      "company_name": "Rollick",
+      "website_url": "https://rollick.io/solutions/oem-solutions/digital-retailing/",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.91,
+      "llm_agrees": true,
+      "llm_reasoning": "Rollick's digital retailing platform for OEMs and dealers aligns with AxleWave's focus on unifying dealership operations, making the agent's ACCEPTED decision correct."
+    },
+    {
+      "company_name": "DealerCenter",
+      "website_url": "https://www.dealercenter.com/",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.89,
+      "llm_agrees": true,
+      "llm_reasoning": "DealerCenter's Dealer Management System (DMS) and CRM solutions cater to franchise dealer groups and single-point franchises, making the agent's ACCEPTED decision correct."
+    },
+    {
+      "company_name": "None",
+      "website_url": "https://en.wikipedia.org/wiki/Dealership_management_system",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.98,
+      "llm_agrees": true,
+      "llm_reasoning": "The lack of a specific company description or website content related to automotive retail SaaS makes the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "SAAS Automotive",
+      "website_url": "https://www.shopsaas.com/faqs/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.96,
+      "llm_agrees": true,
+      "llm_reasoning": "SAAS Automotive's e-commerce retailer focus does not align with AxleWave's ideal customer profile, making the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "CDK Global",
+      "website_url": "https://www.cdkglobal.com/automotive-digital-retailing",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.94,
+      "llm_agrees": true,
+      "llm_reasoning": "CDK Global's solutions for auto dealerships and OEMs align with AxleWave's ideal customer profile, making the agent's ACCEPTED decision correct."
+    },
+    {
+      "company_name": "None",
+      "website_url": "https://sitoo.com/resources/why-the-difference-between-cloud-based-and-cloud-native-matters-in-retail",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.99,
+      "llm_agrees": true,
+      "llm_reasoning": "The lack of a specific company description or website content related to automotive retail SaaS makes the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "Salesforce",
+      "website_url": "https://www.linkedin.com/pulse/salesforce-retail-cloud-transforming-seamless-sivaprasad-kunjanpillai-8bzge",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.86,
+      "llm_agrees": true,
+      "llm_reasoning": "Salesforce's focus on cloud-native retail operating systems does not specifically mention automotive retail or dealership operations, making the agent's REJECTED decision correct."
+    },
+    {
+      "company_name": "Autosoft DMS",
+      "website_url": "https://autosoftdms.com/",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.87,
+      "llm_agrees": true,
+      "llm_reasoning": "Autosoft DMS's Dealership Management System (DMS) aligns with AxleWave's ideal customer profile, making the agent's ACCEPTED decision correct."
+    },
+    {
+      "company_name": "DealerMatix",
+      "website_url": "https://dealermatix.com/digital-retail_oem/",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.9,
+      "llm_agrees": true,
+      "llm_reasoning": "DealerMatix's Digital Retail solution for OEMs and dealerships aligns with AxleWave's focus on unifying dealership operations, making the agent's ACCEPTED decision correct."
+    }
+  ]
+}

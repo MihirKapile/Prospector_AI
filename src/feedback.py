@@ -60,7 +60,7 @@ from pathlib import Path
 #         # Fallback to direct write if atomic replace fails
 #         FEEDBACK_LOG_PATH.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
-FEEDBACK_LOG_PATH = "feedback.json"
+FEEDBACK_LOG_PATH = "src/feedback.json"
 
 def record_feedback_llm(judge_feedback):
     """

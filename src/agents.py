@@ -7,15 +7,18 @@ Defines:
 Uses agno Agent and Groq LLM wrapper.
 """
 
+import json
 from agno.agent import Agent
 from agno.models.groq import Groq
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
 
 llm = Groq(id="meta-llama/llama-4-scout-17b-16e-instruct")  # LLM used for both agents
+PROMPTS_PATH = Path("src/prompts.json")
 
-PROFILER_PROMPT = """
+FALLBACK_PROFILER_PROMPT = """
 You are a world-class business strategist. Your task is to analyze the provided company information and produce a single, structured JSON object describing the "Ideal {prospect_type} Profile" — tailored either for a "customer" or a "partner" depending on the provided {prospect_type} variable.
 
 Guidelines (important):
@@ -77,9 +80,8 @@ Example output (for formatting reference only — DO NOT output this example in 
 
 Produce only the JSON object complying with the schema above.
 """
-profiler_agent = Agent(name="ProfilerAgent", model=llm, instructions=PROFILER_PROMPT)  # Generates ideal profile
 
-ANALYSIS_PROMPT = """
+FALLBACK_ANALYSIS_PROMPT = """
 You are a meticulous business analyst. Your goal is to determine if a company is a good potential {prospect_type} based on the Ideal Profile and the company's website content.
 
 **Ideal {prospect_type} Profile:**
@@ -103,6 +105,38 @@ Otherwise, return a single JSON object with the following fields:
 
 Output ONLY the raw JSON object and nothing else.
 """
+# profiler_agent = Agent(name="ProfilerAgent", model=llm, instructions=PROFILER_PROMPT)  # Generates ideal profile
 
 
-analysis_agent = Agent(name="AnalysisAgent", model=llm, instructions=ANALYSIS_PROMPT)  # Qualifies companies
+# analysis_agent = Agent(name="AnalysisAgent", model=llm, instructions=ANALYSIS_PROMPT)  # Qualifies companies
+
+def load_prompts():
+    prompts = {}
+    if PROMPTS_PATH.exists():
+        try:
+            with open(PROMPTS_PATH, "r", encoding="utf-8") as f:
+                prompts = json.load(f)
+        except json.JSONDecodeError:
+            print(f"Warning: {PROMPTS_PATH} is not valid JSON. Using fallback prompts.")
+    else:
+        print(f"Warning: {PROMPTS_PATH} not found. Using fallback prompts.")
+
+    # Ensure fallback prompts are used if missing
+    prompts.setdefault("PROFILER_PROMPT", FALLBACK_PROFILER_PROMPT)
+    prompts.setdefault("ANALYSIS_PROMPT", FALLBACK_ANALYSIS_PROMPT)
+    return prompts
+
+prompts = load_prompts()
+
+# Initialize agents using prompts from JSON or fallback
+profiler_agent = Agent(
+    name="ProfilerAgent",
+    model=llm,
+    instructions=prompts["PROFILER_PROMPT"]
+)
+
+analysis_agent = Agent(
+    name="AnalysisAgent",
+    model=llm,
+    instructions=prompts["ANALYSIS_PROMPT"]
+)

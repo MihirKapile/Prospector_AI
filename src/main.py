@@ -171,6 +171,7 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
     print("\nStep 4: AnalysisAgent is qualifying prospects...")
     # Collect and deduplicate results
     final_results = []
+    all_candidates = []
     for i, url in enumerate(list(filtered_urls)):
         if len(final_results) >= 10:
             break
@@ -190,6 +191,16 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
                 analysis_json = parse_agent_json(analysis_response)
                 #analysis_json = json.loads(analysis_response)
                 analysis_json["website_url"] = url
+
+                company_entry = {
+                    "Company Name": analysis_json.get("company_name"),
+                    "Website URL": analysis_json.get("website_url"),
+                    "Locations": analysis_json.get("locations"),
+                    "Estimated Size": analysis_json.get("estimated_size"),
+                    "Rationale": analysis_json.get("rationale"),
+                    "is_match": analysis_json.get("is_match", False)
+                }
+                all_candidates.append(company_entry)
                 
                 if analysis_json.get("is_match"):
                     # normalize URL and company name for deduplication
@@ -248,4 +259,4 @@ def run_discovery_pipeline(prospect_type: str, db_retriever):
                 print(f"    ❌ Failed to parse or analyze {url}: {e}")
                 
     # Return up to 10 qualified, deduplicated prospects
-    return final_results
+    return final_results, all_candidates

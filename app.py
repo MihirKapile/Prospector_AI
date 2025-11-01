@@ -16,6 +16,7 @@ import pandas as pd
 from dotenv import load_dotenv
 import os
 
+from src.evolution import evolve_prompts
 from src.main import run_discovery_pipeline
 from src.vector_store import load_vector_store, get_embeddings_model, FAISS_INDEX_PATH
 from src.evaluation import judge_output
@@ -66,7 +67,7 @@ st.divider()
 if st.button(f"🚀 Discover Potential {prospect_type}", use_container_width=True):
     with st.spinner(f"The AI agents are collaborating to find {prospect_type}... This may take a minute or two."):
         try:
-            results = run_discovery_pipeline(prospect_type.lower(), db_retriever)
+            results, all_candidates = run_discovery_pipeline(prospect_type.lower(), db_retriever)
 
             # if results:
             #     st.success(f"Discovery complete! Found {len(results)} potential {prospect_type}.")
@@ -84,9 +85,13 @@ if st.button(f"🚀 Discover Potential {prospect_type}", use_container_width=Tru
             st.dataframe(df, use_container_width=True, height=35 * (len(df) + 1))
             st.subheader("🤖 LLM Judge Evaluation")
             with st.spinner("LLM Judge reviewing results..."):
-                judge_feedback = judge_output(results, prospect_type, db_retriever)
+                judge_feedback = judge_output(all_candidates, prospect_type, db_retriever)
                 st.json(judge_feedback)
                 record_feedback_llm(judge_feedback)
+                
+                with st.spinner("Updating agent prompts based on judge feedback..."):
+                    evolve_prompts()
+                    st.success("Prompts have been evolved for future runs!")
 
             st.success(f"LLM feedback saved to {FEEDBACK_LOG_PATH}")
             # st.subheader("🧑 Human Feedback")
