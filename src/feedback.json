@@ -1,164 +1,108 @@
 {
   "items": [
     {
-      "company_name": "Cox Automotive",
-      "website_url": "https://us.dealertrack.com/content/dealertrack/en/dealer-management-solutions.html",
+      "company_name": "Tekion Corp",
+      "website_url": "https://en.wikipedia.org/wiki/Tekion_Corp",
       "agent_decision": "ACCEPTED",
       "llm_score": 0.9,
       "llm_agrees": true,
-      "llm_reasoning": "Cox Automotive's Dealertrack DMS aligns with AxleWave's value proposition, and their focus on integrations and performance management matches the ideal customer profile."
+      "llm_reasoning": "Tekion Corp operates in the automotive retail industry with a cloud-native SaaS solution, aligning with the ideal profile. Their product, Automotive Retail Cloud (ARC), unifies retail operations, matching the ideal customer's need for a unified retail OS."
     },
     {
-      "company_name": "Workflow 360",
-      "website_url": "https://wfs360.com/departments/dealership-management-system/",
+      "company_name": "CDK Global",
+      "website_url": "https://www.cdkglobal.com/automotive-digital-retailing",
       "agent_decision": "ACCEPTED",
-      "llm_score": 0.8,
+      "llm_score": 0.95,
       "llm_agrees": true,
-      "llm_reasoning": "Workflow 360's DMS extension integrates with existing systems, enhancing their capabilities, which aligns with the ideal customer profile of franchise dealer groups and single-point franchises."
+      "llm_reasoning": "CDK Global aligns with the ideal customer profile as a provider of automotive retail SaaS solutions, specifically serving auto dealerships and OEMs. Their offerings directly address pain points mentioned in the ideal profile."
     },
     {
-      "company_name": "IDS",
-      "website_url": "https://www.ids-astra.com/",
+      "company_name": "Chetu",
+      "website_url": "https://www.chetu.com/retail/dealerships.php",
       "agent_decision": "ACCEPTED",
       "llm_score": 0.85,
       "llm_agrees": true,
-      "llm_reasoning": "IDS focuses on dealership management software for RV, Marine, and Trailer industries, aligning with the ideal profile of franchise dealer groups modernizing their tech stack."
+      "llm_reasoning": "Chetu appears to be a good match as they specialize in custom automotive dealership management software development, aligning with the ideal profile of serving franchise dealer groups and single-point franchises in the automotive retail SaaS space."
     },
     {
-      "company_name": "Tekion Corp",
-      "website_url": "https://www.linkedin.com/posts/mark-cryans-04b34864_the-5-pillars-of-oem-digital-retailing-success-activity-7338138939758698497-FxRC",
+      "company_name": "Crest Infosystems Pvt Ltd",
+      "website_url": "https://www.crestinfosystems.com/cloud-computing-in-the-automotive-industry/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.8,
+      "llm_agrees": true,
+      "llm_reasoning": "Crest Infosystems Pvt Ltd is not a good match for an ideal customer profile as a franchise dealer group or OEM in the automotive retail SaaS space. Their website focuses on cloud computing services for the automotive industry, but not on dealer operations."
+    },
+    {
+      "company_name": "DealerCenter",
+      "website_url": "https://www.dealercenter.com/",
       "agent_decision": "ACCEPTED",
       "llm_score": 0.9,
       "llm_agrees": true,
-      "llm_reasoning": "Tekion Corp's focus on modernizing the automotive retail landscape with cloud-native, AI-driven solutions aligns with AxleWave's value proposition."
+      "llm_reasoning": "DealerCenter appears to be a good match for an ideal customer profile as they offer a comprehensive Dealer Management System (DMS) and CRM solutions specifically designed for automotive retail, aligning with the industry focus."
+    },
+    {
+      "company_name": "Autosoft DMS",
+      "website_url": "https://autosoftdms.com/",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.85,
+      "llm_agrees": true,
+      "llm_reasoning": "Autosoft DMS aligns with the ideal customer profile as a franchise dealer group modernizing their tech stack. Their DMS software enhances productivity across all departments, providing accurate insights into inventory, sales, and customer data."
     },
     {
       "company_name": "DealerMatix",
       "website_url": "https://dealermatix.com/digital-retail_oem/",
       "agent_decision": "ACCEPTED",
-      "llm_score": 0.8,
+      "llm_score": 0.9,
       "llm_agrees": true,
-      "llm_reasoning": "DealerMatix's Digital Retail solution for OEMs and dealerships aligns with the ideal customer's need for modernizing their tech stack and unifying sales, service, and accounting operations."
+      "llm_reasoning": "DealerMatix aligns with the ideal customer profile as a provider of automotive retail SaaS solutions, specifically offering a Digital Retail platform for OEMs and dealerships. Their focus on unified retail operations and data exchange aligns with the pain points and priority features outlined in the ideal profile."
     },
     {
-      "company_name": "Rollick",
-      "website_url": "https://rollick.io/solutions/oem-solutions/inventory-marketing/",
+      "company_name": "Unite Digital",
+      "website_url": "https://unitedigital.com/oem-program-management/",
       "agent_decision": "ACCEPTED",
       "llm_score": 0.85,
       "llm_agrees": true,
-      "llm_reasoning": "Rollick's focus on OEM inventory marketing and digital retail tools aligns with AxleWave's value proposition of providing a unified retail operating system."
+      "llm_reasoning": "Unite Digital aligns with the ideal customer profile as a company operating in the automotive retail SaaS space, specifically focusing on OEM certified dealer digital programs. Their emphasis on unifying efforts across tiers, integration, and driving innovation matches the pain points and priority features outlined in the ideal profile."
     },
     {
-      "company_name": null,
-      "website_url": "https://saasmetrics.co/what-is-automotive-saas-and-how-is-it-transforming-the-industry/",
+      "company_name": "Cox Automotive",
+      "website_url": "https://us.dealertrack.com/content/dealertrack/en/dealer-management-solutions.html",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.95,
+      "llm_agrees": true,
+      "llm_reasoning": "Cox Automotive offers a Dealer Management System (DMS) that aligns with the ideal profile of an automotive retail SaaS provider. Their DMS solution is cloud-based, has open integrations, and offers performance management, matching the needs of franchise dealer groups modernizing their tech stack."
+    },
+    {
+      "company_name": "Microsoft",
+      "website_url": "https://learn.microsoft.com/en-us/industry/mobility/architecture/ra-cloud-native-toolchain",
       "agent_decision": "REJECTED",
       "llm_score": 0.7,
       "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+      "llm_reasoning": "The website content discusses Microsoft's approach to a modern cloud-native software-defined vehicle development toolchain, which does not specifically mention franchise dealer groups, OEM programs, or certified digital retail & data exchange."
     },
     {
-      "company_name": null,
-      "website_url": "https://www.windowscentral.com/how-determine-if-license-oem-retail-volume-windows-10",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.6,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
+      "company_name": "Not identified",
       "website_url": "https://en.wikipedia.org/wiki/Dealership_management_system",
       "agent_decision": "REJECTED",
-      "llm_score": 0.5,
+      "llm_score": 0.95,
       "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+      "llm_reasoning": "The provided website content does not specifically describe a company that aligns with the ideal customer profile for an Automotive retail SaaS. The content appears to be from a Wikipedia page about Management Information Systems, which does not mention a specific company related to the automotive retail industry."
     },
     {
-      "company_name": null,
-      "website_url": "https://www.businessresearchinsights.com/market-reports/automotive-saas-cloud-service-market-113896",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.4,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://slashdot.org/software/dealership-management/",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.3,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://www.datainsightsmarket.com/reports/automotive-retail-saas-509081",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.6,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content appears to be a market research report, not a company profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://cloud.google.com/cloud-console?hl=es",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.7,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://cloud.google.com/",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.7,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://www.youtube.com/watch?v=Srps7i140lM",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.8,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://cloud.google.com/learn/certificates?hl=fr",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.7,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": "Google Cloud",
-      "website_url": "https://cloud.google.com/support",
+      "company_name": "24 Market Reports",
+      "website_url": "https://www.24marketreports.com/energy-and-natural-resources/global-automotive-retail-saas-forecast-2025-2032-378",
       "agent_decision": "REJECTED",
       "llm_score": 0.9,
       "llm_agrees": true,
-      "llm_reasoning": "The website content does not match the ideal customer profile for an Automotive retail SaaS customer."
+      "llm_reasoning": "The website content does not describe a specific company that matches the ideal customer profile of an automotive retail SaaS customer. Instead, it appears to be a market research report on the Automotive Retail SaaS industry."
     },
     {
-      "company_name": null,
-      "website_url": "https://www.360iresearch.com/library/intelligence/automotive-retail-saas",
+      "company_name": "AWS (Amazon Web Services)",
+      "website_url": "https://aws.amazon.com/blogs/industries/aws-and-qualcomm-software-defined-vehicle-demonstrator-for-cloud-native-snapdragon-digital-chassis-development/",
       "agent_decision": "REJECTED",
-      "llm_score": 0.6,
+      "llm_score": 0.8,
       "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://docs.cloud.google.com/security-command-center/docs/model-armor-overview",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.7,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
-    },
-    {
-      "company_name": null,
-      "website_url": "https://www.globalinforesearch.com/reports/2302596/automotive-retail-saas",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.6,
-      "llm_agrees": true,
-      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+      "llm_reasoning": "The website content discusses AWS's collaboration on cloud-native software-defined vehicle development, which does not specifically align with the ideal profile of an automotive retail SaaS provider serving franchise dealer groups and OEMs."
     }
   ]
 }

@@ -75,25 +75,29 @@ if st.button(f"🚀 Discover Potential {prospect_type}", use_container_width=Tru
             #     st.dataframe(df, use_container_width=True, height=35 * (len(df) + 1))
             # else:
             #     st.warning("No suitable prospects were found based on the provided documents. Try refining your documents or checking the agent logs.")
-
+            
             if not results:
                 st.warning("No prospects found. Try refining your documents or checking logs.")
                 st.stop()
+
+            st.session_state['results'] = results
+            st.session_state['all_candidates'] = all_candidates
             
             st.success(f"Discovery complete! Found {len(results)} potential {prospect_type}.")
             df = pd.DataFrame(results)
             st.dataframe(df, use_container_width=True, height=35 * (len(df) + 1))
-            st.subheader("🤖 LLM Judge Evaluation")
-            with st.spinner("LLM Judge reviewing results..."):
-                judge_feedback = judge_output(all_candidates, prospect_type, db_retriever)
-                st.json(judge_feedback)
-                record_feedback_llm(judge_feedback)
+            # st.subheader("🤖 LLM Judge Evaluation")
+            # with st.spinner("LLM Judge reviewing results..."):
+            #     judge_feedback = judge_output(all_candidates, prospect_type, db_retriever)
+            #     st.json(judge_feedback)
+            #     record_feedback_llm(judge_feedback)
 
-                with st.spinner("Updating agent prompts based on judge feedback..."):
-                    evolve_prompts()
-                    st.success("Prompts have been evolved for future runs!")
+            #     with st.spinner("Updating agent prompts based on judge feedback..."):
+            #         evolve_prompts()
+            #         st.success("Prompts have been evolved for future runs!")
 
-            st.success(f"LLM feedback saved to {FEEDBACK_LOG_PATH}")
+            # st.success(f"LLM feedback saved to {FEEDBACK_LOG_PATH}")
+    
 
             # st.subheader("🧑 Human Feedback")
             # st.write("Rate each company’s relevance and add optional comments to help the AI evolve.")
@@ -117,3 +121,58 @@ if st.button(f"🚀 Discover Potential {prospect_type}", use_container_width=Tru
 
         except Exception as e:
             st.error(f"An error occurred during the discovery pipeline: {e}")
+
+st.divider()
+# Step 2: LLM Judge
+if 'all_candidates' in st.session_state and st.button("🧠 Run LLM Judge"):
+    with st.spinner("LLM reviewing results..."):
+        try:
+            judge_feedback = judge_output(st.session_state['all_candidates'], prospect_type, db_retriever)
+            st.session_state['feedback'] = judge_feedback
+            st.json(judge_feedback)
+            record_feedback_llm(judge_feedback)
+            st.success(f"LLM feedback saved to {FEEDBACK_LOG_PATH}")
+        except Exception as e:
+            st.error(f"An error occurred during LLM Judge evaluation: {e}")
+
+st.divider()
+
+# Step 3: Evolution Agent
+if 'feedback' in st.session_state and st.button("⚡ Evolve Prompts"):
+    with st.spinner("Evolving prompts based on feedback..."):
+        try:
+            old_prompts, new_prompts = evolve_prompts()
+            st.success("Prompts have been evolved for future runs!")
+
+            import difflib, json
+
+            def show_prompt_diff(old_prompts, new_prompts):
+                old_text = json.dumps(old_prompts, indent=2).splitlines()
+                new_text = json.dumps(new_prompts, indent=2).splitlines()
+
+                diff = difflib.unified_diff(
+                    old_text,
+                    new_text,
+                    fromfile="Before Evolution",
+                    tofile="After Evolution",
+                    lineterm=""
+                )
+                diff_output = "\n".join(diff)
+                if diff_output.strip():
+                    st.subheader("🔍 Prompt Evolution Diff")
+                    st.code(diff_output, language="diff")
+                else:
+                    st.info("No significant changes detected.")
+
+            show_prompt_diff(old_prompts, new_prompts)
+
+            with st.expander("📜 View Full Prompts Before and After"):
+                col1, col2 = st.columns(2)
+                with col1:
+                    st.markdown("**Before Evolution**")
+                    st.code(json.dumps(old_prompts, indent=2), language="json")
+                with col2:
+                    st.markdown("**After Evolution**")
+                    st.code(json.dumps(new_prompts, indent=2), language="json")
+        except Exception as e:
+            st.error(f"An error occurred during prompt evolution: {e}")
