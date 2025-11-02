@@ -63,6 +63,9 @@ Given the following feedback from an AI judge evaluating previous prospect disco
 
 {feedback_summary}
 
+Here are the current prompts:
+prompts = {json.dumps(prompts, indent=2)}
+
 Your task:
 1. Suggest improvements to the Profiler Agent prompt to better generate Ideal Profiles.
 2. Suggest improvements to the Analysis Agent prompt to better accept/reject prospects.
@@ -73,6 +76,7 @@ Output a JSON object with keys:
 
 Keep the instructions clear, maintain all JSON schema requirements, and focus on reducing false positives/negatives in prospect evaluation.
 """
+    old_prompts = prompts.copy()
 
     response = llm.chat.completions.create(
         model="meta-llama/llama-4-scout-17b-16e-instruct",

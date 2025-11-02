@@ -2,3 +2,8 @@ src/.env
 src/venv/
 data/faiss_index/
 __pycache__/
+
+wandb/
+prompts.json
+.gitignore
+feedback_log.json

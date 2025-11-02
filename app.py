@@ -88,12 +88,13 @@ if st.button(f"🚀 Discover Potential {prospect_type}", use_container_width=Tru
                 judge_feedback = judge_output(all_candidates, prospect_type, db_retriever)
                 st.json(judge_feedback)
                 record_feedback_llm(judge_feedback)
-                
+
                 with st.spinner("Updating agent prompts based on judge feedback..."):
                     evolve_prompts()
                     st.success("Prompts have been evolved for future runs!")
 
             st.success(f"LLM feedback saved to {FEEDBACK_LOG_PATH}")
+
             # st.subheader("🧑 Human Feedback")
             # st.write("Rate each company’s relevance and add optional comments to help the AI evolve.")
 

@@ -6,127 +6,159 @@
       "agent_decision": "ACCEPTED",
       "llm_score": 0.9,
       "llm_agrees": true,
-      "llm_reasoning": "Cox Automotive's Dealertrack DMS aligns with AxleWave's ideal customer profile of franchise dealer groups modernizing their tech stack, making the agent's ACCEPTED decision correct."
+      "llm_reasoning": "Cox Automotive's Dealertrack DMS aligns with AxleWave's value proposition, and their focus on integrations and performance management matches the ideal customer profile."
     },
     {
-      "company_name": "SAAS Automotive",
-      "website_url": "https://www.shopsaas.com/",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.95,
-      "llm_agrees": true,
-      "llm_reasoning": "SAAS Automotive's focus on performance car and 4WD accessories does not align with AxleWave's ideal customer profile, making the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "XStak Inc.",
-      "website_url": "https://www.xstak.com/",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.92,
-      "llm_agrees": true,
-      "llm_reasoning": "XStak Inc.'s primary focus is on providing an Omnichannel Retail Operating System for various industries, not specifically Automotive retail, making the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "Ginesys",
-      "website_url": "https://www.ginesys.in/technology",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.85,
-      "llm_agrees": true,
-      "llm_reasoning": "Ginesys' retail-focused SaaS solutions do not directly mention automotive retail or OEM operations, making the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "iVendNext",
-      "website_url": "https://www.ivendnext.com/",
-      "agent_decision": "REJECTED",
+      "company_name": "Workflow 360",
+      "website_url": "https://wfs360.com/departments/dealership-management-system/",
+      "agent_decision": "ACCEPTED",
       "llm_score": 0.8,
       "llm_agrees": true,
-      "llm_reasoning": "iVendNext's retail-focused SaaS solutions do not specifically target the automotive retail industry, making the agent's REJECTED decision correct."
+      "llm_reasoning": "Workflow 360's DMS extension integrates with existing systems, enhancing their capabilities, which aligns with the ideal customer profile of franchise dealer groups and single-point franchises."
     },
     {
-      "company_name": "None",
-      "website_url": "https://www.pymnts.com/technology/2022/automotive-retail-needs-to-think-more-like-uber-and-open-table-to-sell-cars-online/",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.99,
-      "llm_agrees": true,
-      "llm_reasoning": "The lack of a specific company description or website content related to automotive retail SaaS makes the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "AVA",
-      "website_url": "https://www.autocorp.ai/contact",
+      "company_name": "IDS",
+      "website_url": "https://www.ids-astra.com/",
       "agent_decision": "ACCEPTED",
-      "llm_score": 0.88,
+      "llm_score": 0.85,
       "llm_agrees": true,
-      "llm_reasoning": "AVA's SaaS solutions specifically for automotive dealerships align with AxleWave's ideal customer profile, making the agent's ACCEPTED decision correct."
+      "llm_reasoning": "IDS focuses on dealership management software for RV, Marine, and Trailer industries, aligning with the ideal profile of franchise dealer groups modernizing their tech stack."
     },
     {
-      "company_name": "Rollick",
-      "website_url": "https://rollick.io/solutions/oem-solutions/digital-retailing/",
+      "company_name": "Tekion Corp",
+      "website_url": "https://www.linkedin.com/posts/mark-cryans-04b34864_the-5-pillars-of-oem-digital-retailing-success-activity-7338138939758698497-FxRC",
       "agent_decision": "ACCEPTED",
-      "llm_score": 0.91,
+      "llm_score": 0.9,
       "llm_agrees": true,
-      "llm_reasoning": "Rollick's digital retailing platform for OEMs and dealers aligns with AxleWave's focus on unifying dealership operations, making the agent's ACCEPTED decision correct."
-    },
-    {
-      "company_name": "DealerCenter",
-      "website_url": "https://www.dealercenter.com/",
-      "agent_decision": "ACCEPTED",
-      "llm_score": 0.89,
-      "llm_agrees": true,
-      "llm_reasoning": "DealerCenter's Dealer Management System (DMS) and CRM solutions cater to franchise dealer groups and single-point franchises, making the agent's ACCEPTED decision correct."
-    },
-    {
-      "company_name": "None",
-      "website_url": "https://en.wikipedia.org/wiki/Dealership_management_system",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.98,
-      "llm_agrees": true,
-      "llm_reasoning": "The lack of a specific company description or website content related to automotive retail SaaS makes the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "SAAS Automotive",
-      "website_url": "https://www.shopsaas.com/faqs/",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.96,
-      "llm_agrees": true,
-      "llm_reasoning": "SAAS Automotive's e-commerce retailer focus does not align with AxleWave's ideal customer profile, making the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "CDK Global",
-      "website_url": "https://www.cdkglobal.com/automotive-digital-retailing",
-      "agent_decision": "ACCEPTED",
-      "llm_score": 0.94,
-      "llm_agrees": true,
-      "llm_reasoning": "CDK Global's solutions for auto dealerships and OEMs align with AxleWave's ideal customer profile, making the agent's ACCEPTED decision correct."
-    },
-    {
-      "company_name": "None",
-      "website_url": "https://sitoo.com/resources/why-the-difference-between-cloud-based-and-cloud-native-matters-in-retail",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.99,
-      "llm_agrees": true,
-      "llm_reasoning": "The lack of a specific company description or website content related to automotive retail SaaS makes the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "Salesforce",
-      "website_url": "https://www.linkedin.com/pulse/salesforce-retail-cloud-transforming-seamless-sivaprasad-kunjanpillai-8bzge",
-      "agent_decision": "REJECTED",
-      "llm_score": 0.86,
-      "llm_agrees": true,
-      "llm_reasoning": "Salesforce's focus on cloud-native retail operating systems does not specifically mention automotive retail or dealership operations, making the agent's REJECTED decision correct."
-    },
-    {
-      "company_name": "Autosoft DMS",
-      "website_url": "https://autosoftdms.com/",
-      "agent_decision": "ACCEPTED",
-      "llm_score": 0.87,
-      "llm_agrees": true,
-      "llm_reasoning": "Autosoft DMS's Dealership Management System (DMS) aligns with AxleWave's ideal customer profile, making the agent's ACCEPTED decision correct."
+      "llm_reasoning": "Tekion Corp's focus on modernizing the automotive retail landscape with cloud-native, AI-driven solutions aligns with AxleWave's value proposition."
     },
     {
       "company_name": "DealerMatix",
       "website_url": "https://dealermatix.com/digital-retail_oem/",
       "agent_decision": "ACCEPTED",
+      "llm_score": 0.8,
+      "llm_agrees": true,
+      "llm_reasoning": "DealerMatix's Digital Retail solution for OEMs and dealerships aligns with the ideal customer's need for modernizing their tech stack and unifying sales, service, and accounting operations."
+    },
+    {
+      "company_name": "Rollick",
+      "website_url": "https://rollick.io/solutions/oem-solutions/inventory-marketing/",
+      "agent_decision": "ACCEPTED",
+      "llm_score": 0.85,
+      "llm_agrees": true,
+      "llm_reasoning": "Rollick's focus on OEM inventory marketing and digital retail tools aligns with AxleWave's value proposition of providing a unified retail operating system."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://saasmetrics.co/what-is-automotive-saas-and-how-is-it-transforming-the-industry/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.7,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://www.windowscentral.com/how-determine-if-license-oem-retail-volume-windows-10",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.6,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://en.wikipedia.org/wiki/Dealership_management_system",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.5,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://www.businessresearchinsights.com/market-reports/automotive-saas-cloud-service-market-113896",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.4,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://slashdot.org/software/dealership-management/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.3,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://www.datainsightsmarket.com/reports/automotive-retail-saas-509081",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.6,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content appears to be a market research report, not a company profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://cloud.google.com/cloud-console?hl=es",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.7,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://cloud.google.com/",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.7,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://www.youtube.com/watch?v=Srps7i140lM",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.8,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://cloud.google.com/learn/certificates?hl=fr",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.7,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": "Google Cloud",
+      "website_url": "https://cloud.google.com/support",
+      "agent_decision": "REJECTED",
       "llm_score": 0.9,
       "llm_agrees": true,
-      "llm_reasoning": "DealerMatix's Digital Retail solution for OEMs and dealerships aligns with AxleWave's focus on unifying dealership operations, making the agent's ACCEPTED decision correct."
+      "llm_reasoning": "The website content does not match the ideal customer profile for an Automotive retail SaaS customer."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://www.360iresearch.com/library/intelligence/automotive-retail-saas",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.6,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://docs.cloud.google.com/security-command-center/docs/model-armor-overview",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.7,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
+    },
+    {
+      "company_name": null,
+      "website_url": "https://www.globalinforesearch.com/reports/2302596/automotive-retail-saas",
+      "agent_decision": "REJECTED",
+      "llm_score": 0.6,
+      "llm_agrees": true,
+      "llm_reasoning": "The website content does not describe a company that matches the ideal customer profile."
     }
   ]
 }
